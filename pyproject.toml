@@ -1,0 +1,16 @@
+[project]
+name = "agentic-cost-optimization-tracker"
+version = "0.1.0"
+description = "Automate cost optimization tracking using AI agents on AWS"
+readme = "README.md"
+license = "MIT-0"
+requires-python = ">=3.11"
+authors = [
+    { name = "Aishwarya Vadlamani" }
+]
+
+[project.scripts]
+cost-tracker = "src.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

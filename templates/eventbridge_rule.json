@@ -1,0 +1,57 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Scheduled monthly cost optimization agent run",
+  "Parameters": {
+    "StateBucket": {
+      "Type": "String",
+      "Description": "S3 bucket for storing recommendation state"
+    },
+    "AccountId": {
+      "Type": "String",
+      "Description": "AWS Account ID to analyze"
+    }
+  },
+  "Resources": {
+    "CostAgentFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "cost-optimization-agent",
+        "Runtime": "python3.11",
+        "Handler": "src.main.lambda_handler",
+        "Timeout": 300,
+        "MemorySize": 512,
+        "Environment": {
+          "Variables": {
+            "STATE_BUCKET": {
+              "Ref": "StateBucket"
+            },
+            "ACCOUNT_ID": {
+              "Ref": "AccountId"
+            },
+            "BEDROCK_MODEL_ID": "anthropic.claude-sonnet-4-20250514-v1:0"
+          }
+        }
+      }
+    },
+    "MonthlySchedule": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": "cost-optimization-monthly",
+        "Description": "Run cost optimization agent on 1st of each month at 9 AM UTC",
+        "ScheduleExpression": "cron(0 9 1 * ? *)",
+        "State": "ENABLED",
+        "Targets": [
+          {
+            "Arn": {
+              "Fn::GetAtt": [
+                "CostAgentFunction",
+                "Arn"
+              ]
+            },
+            "Id": "CostAgentTarget"
+          }
+        ]
+      }
+    }
+  }
+}

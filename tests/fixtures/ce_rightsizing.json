@@ -1,0 +1,33 @@
+{
+  "RightsizingRecommendations": [
+    {
+      "RightsizingType": "MODIFY",
+      "CurrentInstance": {
+        "ResourceId": "i-0abc123def456789",
+        "InstanceName": "prod-api-server",
+        "Region": "us-east-1",
+        "MonthlyCost": "500.00",
+        "ResourceDetails": {
+          "EC2ResourceDetails": {
+            "InstanceType": "m5.2xlarge"
+          }
+        }
+      },
+      "ModifyRecommendationDetail": {
+        "TargetInstances": [
+          {
+            "ResourceDetails": {
+              "EC2ResourceDetails": {
+                "InstanceType": "m5.large"
+              }
+            },
+            "EstimatedMonthlySavings": {
+              "Value": "285.00",
+              "Currency": "USD"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
